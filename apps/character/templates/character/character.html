@@ -1,0 +1,627 @@
+{% extends 'wrapper.html' %} {% load static %} {% block head_custom_styles %}
+<link
+  rel="stylesheet"
+  href="{% static 'character/scss/character.scss' %}"
+  type="text/x-scss"
+/>
+{% endblock %} {% block head_custom_scripts %}
+<script src="{% static 'character/js/tabs.js' %}"></script>
+<script src="{% static 'character/js/scripts.js' %}"></script>
+<script src="{% static 'character/js/changingFields.js' %}" defer></script>
+<script src="{% static 'character/js/addObject.js' %}" defer></script>
+<script src="{% static 'character/js/deleteObject.js' %}" defer></script>
+<script src="{% static 'character/js/ai-scripts.js' %}" defer></script>
+{% endblock %} {% block title %} {{character.name}} {% endblock %} 
+{% block body%}
+<div class="info">
+  <div id="page-info" data-character-id="{{character.id}}"></div>
+  <div class="section">
+    <div class="avatar-info">
+      <!-- {% if character.image %}
+                    <img src="{{ character.image.url }}" alt="Character Image" class="character-image">
+                {% else %}
+                    <img src="/media/icons/default_avatar.png" alt="Character Image Avatar" class="character-image">
+                {% endif %} -->
+      <form class="character-info">
+        <div class="info-field">
+          <label>Ім'я</label>
+          <input
+            class="input-field"
+            value="{{ character.name }}"
+            id="name"
+            autocomplete="off"
+          />
+        </div>
+        <div class="info-field">
+          <label>Раса</label>
+          <select class="input-field" id="race" autocomplete="off">
+            {% for race in races %} {% if character.race == race %}
+            <option value="{{race.id}}" selected="1">{{race.name}}</option>
+            {% else %}
+            <option value="{{race.id}}">{{race.name}}</option>
+            {% endif%} {% endfor %}
+          </select>
+        </div>
+        <div class="info-field">
+          <label>Клас</label>
+          <select
+            class="input-field"
+            value="{{character.characterClass}}"
+            id="class"
+            autocomplete="off"
+          >
+            {% for cl in classes %}
+            <option value="{{cl.id}}">{{cl.name}}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="info-field">
+          <label>Рівень</label>
+          <input
+            class="input-field"
+            value="{{character.lvl}}"
+            id="level"
+            autocomplete="off"
+          />
+        </div>
+      </form>
+    </div>
+    <div class="stats">
+      <div class="stat-block">
+        <input
+          class="stat-block-value"
+          id="armor"
+          value="{{ character.armorClass}}"
+          name="{{ character.armorClass}}"
+        />
+        <p>Броня</p>
+      </div>
+      <div class="stat-block">
+        <input
+          class="stat-block-value"
+          id="speed"
+          value="{{ character.getSpeed}}"
+          name="{{ character.getSpeed}}"
+        />
+        <p>Швидкість</p>
+      </div>
+      <div class="stat-block">
+        <p class="round-field">{{ proficiency_bonus}}</p>
+        <p>Ефективність</p>
+      </div>
+      <div class="stat-block">
+        <input
+          class="stat-block-value"
+          id="currentHitPoints"
+          value="{{character.currentHitPoints}}"
+          name="{{ character.currentHitPoints}}"
+        />
+        <p>HP</p>
+      </div>
+      <div class="stat-block">
+        <input
+          class="stat-block-value"
+          id="maxHitPoints"
+          value="{{character.maxHitPoints}}"
+          name="{{character.maxHitPoints}}"
+        />
+        <p>Макс. HP</p>
+      </div>
+
+      <a href="{% url 'export_character' character.id %}" class="button">
+        Експортувати персонажа
+      </a>
+    </div>
+  </div>
+</div>
+<div class="main-content">
+  <div class="left-part">
+    <div class="characteristics">
+      {% for entry in full_characteristics %}
+      <p class="characteristic-title">
+        {{ entry.characteristic.name }} {% if entry.char_char.savethrow %} |
+        Save proficient {% endif %}
+      </p>
+      <div class="characteristic">
+        <input
+          class="characteristic-value"
+          id="{{entry.characteristic.name}}"
+          value="{{ entry.value }}"
+          name="{{ entry.value }}"
+        />
+        <ul class="skills">
+            {% for skill_entry in entry.skills %}
+                {% if skill_entry.skill in character.characterClass.skills.all %}
+                    <li class="skill" style="list-style-type: disc">
+                        <p>{{ skill_entry.skill.name }}: {{ skill_entry.value }}</p>
+                    </li>
+                {% else %}
+                    <li class="skill" style="list-style-type: circle">
+                        <p>{{ skill_entry.skill.name }}: {{ skill_entry.value }}</p>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="right-part">
+    <div class="right-part-navigation">
+      <button class="tab" onclick="openTab(event, 'abilities')">
+        Здібності
+      </button>
+      <button class="tab" onclick="openTab(event, 'inventory')">
+        Інвертар
+      </button>
+      <button class="tab" onclick="openTab(event, 'personality')">
+        Особистість
+      </button>
+      <button class="tab" onclick="openTab(event, 'notes')">Нотатки</button>
+      <button class="tab" onclick="openTab(event, 'spells')">Заклинання</button>
+    </div>
+    <div class="changable">
+      <div class="changable-content" id="abilities">
+        <div class="weapon-section">
+          <p class="section-title">Зброя</p>
+          <div class="titles">
+            <p class="section-title" style="width: 27%">Назва</p>
+            <p class="section-title" style="width: 20%">Характеристика</p>
+            <p class="section-title" style="width: 20%">Атака</p>
+            <p class="section-title" style="width: 28%">Вид шкоди</p>
+            <p class="section-title" style="width: 5%"></p>
+          </div>
+          <div class="scrollable-items" id="weapons">
+            {% for weapon in weapons %}
+            <div class="weapon" data-id="{{weapon.id}}">
+              <input
+                class="round-field"
+                id="name"
+                style="width: 27%"
+                value="{{weapon.name}}"
+                autocomplete="off"
+              />
+              <select
+                class="round-field"
+                value="{{weapon.characteristic}}"
+                id="char"
+                style="width: 20%"
+                autocomplete="off"
+              >
+                {% for char in chars %} {% if weapon.characteristic == char %}
+                <option value="{{char.id}}" selected="1">{{char.name}}</option>
+                {% else %}
+                <option value="{{char.id}}">{{char.name}}</option>
+                {% endif %} {% endfor %}
+              </select>
+              <input
+                class="round-field"
+                id="dmg"
+                style="width: 20%"
+                value="{{weapon.amount}}{{weapon.damage}}"
+                autocomplete="off"
+              />
+              <select
+                class="round-field"
+                value="{{weapon.damage_type}}"
+                id="dmgt"
+                style="width: 28%"
+                autocomplete="off"
+              >
+                {% for dmgt in damage_types %} 
+                    {% if weapon.damage_type == dmgt%}
+                        <option value="{{dmgt.id}}" selected="1">{{dmgt.name}}</option>
+                    {% else %}
+                        <option value="{{dmgt.id}}">{{dmgt.name}}</option>
+                    {% endif %} 
+                {% endfor %}
+              </select>
+              <button class="delete-button" id="weapon" style="width: 5%">
+                X
+              </button>
+            </div>
+            {% endfor %}
+          </div>
+          <button class="round-field" id="add-weapon" onclick="addWeapon()">
+            Додати зброю
+          </button>
+        </div>
+        <div class="abilities-section">
+          <p class="section-title">Здібності</p>
+          <div class="titles">
+            <p class="section-title" style="width: 30%">Назва</p>
+            <p class="section-title" style="width: 65%">Опис</p>
+            <p class="section-title" style="width: 5%"></p>
+          </div>
+          <div class="scrollable-items" id="abbilities">
+            {% for ability in abilities %}
+            <div class="ability" data-id="{{ability.id}}">
+              <input
+                class="round-field"
+                id="name"
+                style="width: 30%; text-align: center"
+                value="{{ability.name}}"
+                autocomplete="off"
+              />
+              <input
+                class="round-field"
+                id="description"
+                style="width: 65%; text-indent: 20px"
+                value="{{ability.description}}"
+                autocomplete="off"
+              />
+              <button class="delete-button" id="ability" style="width: 5%">
+                X
+              </button>
+            </div>
+            {% endfor %}
+          </div>
+          <button class="round-field" id="add-ability" onclick="addAbility()">
+            Додати зброю
+          </button>
+        </div>
+      </div>
+      <div class="changable-content" id="inventory" style="display: none">
+        <div class="inventory-section">
+          <p class="section-title">Інвертар</p>
+          <div class="scrollable-items">
+            <div class="items" id="items">
+              {% for item in items %}
+              <div class="item" id="item-{{item.id}}" data-id="{{item.id}}">
+                <input
+                  class="round-field"
+                  value="{{item.name}} - {{item.quantity}}x"
+                  autocomplete="off"
+                />
+                <button class="delete-button" id="item">X</button>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          <button class="round-field" id="add-item" onclick="addItem()">
+            Додати предмет
+          </button>
+        </div>
+        <div class="purse-section">
+          <p class="section-title">Гаманець</p>
+          <div class="coins" id="coins">
+            <div class="coin" id="copper">
+              <p class="coin-type" style="background-color: #b87333">М</p>
+              <input
+                class="input-no-bg"
+                value="{{ purse.copper }}"
+                autocomplete="off"
+              />
+            </div>
+            <div class="coin" id="silver">
+              <p class="coin-type" style="background-color: #f8f8ff">С</p>
+              <input
+                class="input-no-bg"
+                value="{{ purse.silver }}"
+                autocomplete="off"
+              />
+            </div>
+            <div class="coin" id="electrum">
+              <p class="coin-type" style="background-color: #f2e279">Е</p>
+              <input
+                class="input-no-bg"
+                value="{{ purse.electrum }}"
+                autocomplete="off"
+              />
+            </div>
+            <div class="coin" id="gold">
+              <p class="coin-type" style="background-color: #ffd700">З</p>
+              <input
+                class="input-no-bg"
+                value="{{ purse.gold }}"
+                autocomplete="off"
+              />
+            </div>
+            <div class="coin" id="platinum">
+              <p class="coin-type" style="background-color: #e5e1e6">П</p>
+              <input
+                class="input-no-bg"
+                value="{{ purse.platinum }}"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="changable-content" id="personality" style="display: none">
+        <div class="section">
+          <p class="section-title">Особистість</p>
+          <div class="scrollable-items">
+            <div class="fields">
+              <div class="personality-field" id="background">
+                <input
+                  class="uppertext"
+                  value="{{personalisation.background}}"
+                  autocomplete="off"
+                />
+                <p class="lowertext">Передісторія</p>
+              </div>
+              <div class="personality-field" id="alignment">
+                <select
+                  class="uppertext"
+                  value="{{personalisation.alignment}}"
+                  autocomplete="off"
+                >
+                  {% for alignment in alignments %} 
+                    {% if alignment.name == personalisation.alignment.name %}
+                        <option value="{{alignment.id}}" selected="1">
+                            {{alignment.name}}
+                        </option>   
+                    {% else %}
+                        <option value="{{alignment.id}}">{{alignment.name}}</option>
+                    {% endif %} 
+                  {% endfor %}
+                </select>
+                <p class="lowertext">Світогляд</p>
+              </div>
+              <div class="personality-field" id="height">
+                <input
+                  class="uppertext"
+                  value="{{personalisation.height}}"
+                  autocomplete="off"
+                />
+                <p class="lowertext">Зріст</p>
+              </div>
+              <div class="personality-field" id="weight">
+                <input
+                  class="uppertext"
+                  value="{{personalisation.weight}}"
+                  autocomplete="off"
+                />
+                <p class="lowertext">Вага</p>
+              </div>
+              <div class="personality-field" id="age">
+                <input
+                  class="uppertext"
+                  value="{{personalisation.age}}"
+                  autocomplete="off"
+                />
+                <p class="lowertext">Вік</p>
+              </div>
+              <div class="personality-field" id="eyes">
+                <input
+                  class="uppertext"
+                  value="{{personalisation.eyes}}"
+                  autocomplete="off"
+                />
+                <p class="lowertext">Очі</p>
+              </div>
+              <div class="personality-field" id="skinColor">
+                <input
+                  class="uppertext"
+                  value="{{personalisation.skinColor}}"
+                  autocomplete="off"
+                />
+                <p class="lowertext">Шкіра</p>
+              </div>
+              <div class="personality-field" id="hair">
+                <input
+                  class="uppertext"
+                  value="{{personalisation.hair}}"
+                  autocomplete="off"
+                />
+                <p class="lowertext">Зачіска</p>
+              </div>
+            </div>
+            <div class="text-fields">
+              <div class="text-field" id="appearance">
+                <p class="field-title">Вигляд персонажа</p>
+                <textarea
+                  class="text-area-field"
+                  value="{{personalisation.appearance}}"
+                  autocomplete="off"
+                >
+ {{personalisation.appearance}} </textarea
+                >
+              </div>
+              <div class="text-field" id="origin">
+                <p class="field-title">Походження персонажа</p>
+                <textarea
+                  class="text-area-field"
+                  value="{{personalisation.origin }}"
+                  autocomplete="off"
+                >
+ {{personalisation.origin }}</textarea
+                >
+              </div>
+              <div class="text-field" id="traits">
+                <p class="field-title">Риси персонажа</p>
+                <textarea
+                  class="text-area-field"
+                  value="{{personalisation.traits }}"
+                  autocomplete="off"
+                >
+ {{personalisation.traits}} </textarea
+                >
+              </div>
+              <div class="text-field" id="ideals">
+                <p class="field-title">Ідеали персонажа</p>
+                <textarea
+                  class="text-area_field"
+                  value="{{personalisation.ideals }}"
+                  autocomplete="off"
+                >
+ {{personalisation.ideals}} </textarea
+                >
+              </div>
+              <div class="text-field" id="affections">
+                <p class="field-title">Прив'язаності персонажа</p>
+                <textarea
+                  class="text-area_field"
+                  value="{{personalisation.affections }}"
+                  autocomplete="off"
+                >
+ {{personalisation.affections}} </textarea
+                >
+              </div>
+              <div class="text-field" id="weaknesses">
+                <p class="field-title">Слабкості персонажа</p>
+                <textarea
+                  class="text-area_field"
+                  value="{{personalisation.weaknesses }}"
+                  autocomplete="off"
+                >
+ {{personalisation.weaknesses}} </textarea
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="changable-content" id="notes" style="display: none">
+        <div class="section">
+          <p class="section-title">Нотатки</p>
+          <div class="scrollable-items">
+            <div class="text-fields" id="notes-items">
+              {% for note in notes.all %}
+              <div
+                class="text-field"
+                id="note-{{note.id}}"
+                data-id="{{note.id}}"
+              >
+                <input
+                  class="field-title"
+                  id="title"
+                  value="{{note.title}}"
+                  autocomplete="off"
+                />
+                <textarea
+                  class="text-area-field"
+                  id="text"
+                  value="{{note.text}}"
+                  autocomplete="off"
+                >{{note.text}} </textarea>
+                <button class="delete-button" id="note">Видалити запис</button>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          <button class="round-field" id="add-item" onclick="addNote()">
+            Додати запис
+          </button>
+        </div>
+      </div>
+      <div class="changable-content" id="spells" style="display: none">
+        <div class="section">
+          <p class="section-title">Заклинання</p>
+          <div class="scrollable-items">
+            <div class="spellslots">
+              {% for slot in spells_by_level %}
+              <div class="spellslot">
+                {% if slot.lvl == 0 %}
+                <div class="titles">
+                  <p
+                    style="
+                      width: 40%;
+                      border-bottom: solid 1px #ffffff;
+                      text-align: left;
+                    "
+                  >
+                    Заклини
+                  </p>
+                  <p style="width: 30%">Дія</p>
+                  <p style="width: 30%">Дальність</p>
+                </div>
+                {% else %}
+                <div class="titles">
+                  <p
+                    style="
+                      width: 40%;
+                      border-bottom: solid 1px #ffffff;
+                      text-align: left;
+                    "
+                  >
+                    {{slot.lvl}} Рівень
+                  </p>
+                  <p style="width: 30%">Дія</p>
+                  <p style="width: 30%">Дальність</p>
+                </div>
+                {% endif %}
+                <div class="spellslist">
+                  {% for spell in slot.spells%}
+                  <div class="round-field">
+                    <p style="width: 40%; text-align: left">{{spell.name}}</p>
+                    <p style="width: 30%">{{spell.action}}</p>
+                    <p style="width: 30%">{{spell.range}}</p>
+                  </div>
+                  {% endfor %} {% if slot.spells.count == 0 %}
+                  <div class="round-field">
+                    <p style="width: 100%">Немає обраних заклинань</p>
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="ai-assistant-button" id="aiAssistantButton" title="AI-помічник">
+    <span>✧</span>
+</button>
+
+<div class="ai-assistant-window" id="aiAssistantWindow">
+    <div class="ai-assistant-header">
+        <span id="aiWindowTitle">AI-помічник</span>
+        <button id="closeAiAssistant">&times;</button>
+    </div>
+
+    <form id="csrfForm" style="display:none;">
+        {% csrf_token %}
+    </form>
+
+    <div class="ai-assistant-content" id="characterSelection">
+        <p>Оберіть персонажа, з яким хочете поспілкуватися:</p>
+
+        <div class="ai-character-list">
+            {% for owned_character in request.user.characters.all %}
+                <button
+                    type="button"
+                    class="ai-character-option"
+                    data-character-id="{{ owned_character.id }}"
+                    data-character-name="{{ owned_character.name }}"
+                >
+                    {{ owned_character.name }}
+                </button>
+            {% empty %}
+                <p>У вас поки немає створених персонажів.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="ai-chat" id="aiChat" style="display:none;">
+        <div class="ai-chat-controls">
+            <button type="button" id="backToCharacters">
+                ← До вибору персонажа
+            </button>
+
+            <button type="button" id="clearAiHistory">
+                Очистити історію
+            </button>
+        </div>
+
+        <div class="ai-chat-messages" id="aiChatMessages"></div>
+
+        <div class="ai-chat-input">
+            <textarea
+                id="aiMessageInput"
+                placeholder="Напишіть повідомлення..."
+                rows="2"
+            ></textarea>
+
+            <button type="button" id="sendAiMessage">
+                Надіслати
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

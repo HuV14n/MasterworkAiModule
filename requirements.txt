@@ -1,0 +1,14 @@
+Django==5.0.6
+python-dotenv==1.0.0
+django-solo==2.1.0
+sorl-thumbnail==12.9.0
+django_tinymce==3.6.1
+mysqlclient==2.2.7
+django-mptt==0.16.0
+django-filebrowser-no-grappelli==4.0.2
+pillow==11.0.0
+awesome-slugify==1.6.5
+django_compressor==4.4
+django_libsass==0.9
+django-ckeditor==6.7.1
+requests>=2.31.0

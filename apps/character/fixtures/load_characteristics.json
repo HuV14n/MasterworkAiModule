@@ -1,0 +1,44 @@
+[
+    {
+        "model": "character.characteristic",
+        "pk": 1,
+        "fields":{
+            "name": "Сила"
+        }
+    },
+    {
+        "model": "character.characteristic",
+        "pk": 2,
+        "fields":{
+            "name": "Спритність"
+        }
+    },
+    {
+        "model": "character.characteristic",
+        "pk": 3,
+        "fields":{
+            "name": "Статура"
+        }
+    },
+    {
+        "model": "character.characteristic",
+        "pk": 4,
+        "fields":{
+            "name": "Інтелект"
+        }
+    },
+    {
+        "model": "character.characteristic",
+        "pk": 5,
+        "fields":{
+            "name": "Мудрість"
+        }
+    },
+    {
+        "model": "character.characteristic",
+        "pk": 6,
+        "fields":{
+            "name": "Харизма"
+        }
+    }
+]

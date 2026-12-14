@@ -1,0 +1,66 @@
+[
+    {
+        "model": "character.cube",
+        "pk": 1,
+        "fields": {
+            "name": "к2",
+            "sides": 2
+        }
+    },
+    {
+        "model": "character.cube",
+        "pk": 2,
+        "fields": {
+            "name": "к4",
+            "sides": 4
+        }
+    },
+    {
+        "model": "character.cube",
+        "pk": 3,
+        "fields": {
+            "name": "к6",
+            "sides": 6
+        }
+    },
+    {
+        "model": "character.cube",
+        "pk": 4,
+        "fields": {
+            "name": "к8",
+            "sides": 8
+        }
+    },
+    {
+        "model": "character.cube",
+        "pk": 5,
+        "fields": {
+            "name": "к10",
+            "sides": 10
+        }
+    },
+    {
+        "model": "character.cube",
+        "pk": 6,
+        "fields": {
+            "name": "к12",
+            "sides": 12
+        }
+    },
+    {
+        "model": "character.cube",
+        "pk": 7,
+        "fields": {
+            "name": "к20",
+            "sides": 20
+        }
+    },
+    {
+        "model": "character.cube",
+        "pk": 8,
+        "fields": {
+            "name": "к100",
+            "sides": 100
+        }
+    }
+]

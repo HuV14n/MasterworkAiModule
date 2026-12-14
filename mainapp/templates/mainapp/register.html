@@ -1,0 +1,43 @@
+{% extends 'wrapper.html' %}
+{% load static %}
+
+{% block head_custom_styles %}
+    <link rel="stylesheet" href="{% static 'mainapp/scss/authorization.scss' %}" type="text/x-scss">
+{% endblock %}
+
+{% block header %}
+{% endblock %}
+
+{% block body %}
+<div class="sign-up">
+    <h1>Реєстрація</h1>
+
+    <form action="{% url 'register' %}" method="post">
+        {% csrf_token %}
+
+        <div class="form-field">
+            <label for="{{ form.username.id_for_label }}">Логін</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ form.password1.id_for_label }}">Пароль</label>
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ form.password2.id_for_label }}">Повторіть пароль</label>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+        </div>
+
+        <button type="submit" class="button">Зареєструватись</button>
+    </form>
+
+    <p class="sign-up-link">
+        Вже маєте акаунт? <a href="/authorization/">Увійти</a>
+    </p>
+</div>
+{% endblock %}

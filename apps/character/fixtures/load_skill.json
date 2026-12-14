@@ -1,0 +1,146 @@
+[
+    {
+        "model": "character.skill",
+        "pk": 1,
+        "fields": {
+            "name": "Атлетика",
+            "characteristic": 1
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 2,
+        "fields": {
+            "name": "Акробатика",
+            "characteristic": 2
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 3,
+        "fields": {
+            "name": "Ловкість рук",
+            "characteristic": 2
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 4,
+        "fields": {
+            "name": "Скритність",
+            "characteristic": 2
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 5,
+        "fields": {
+            "name": "Магія",
+            "characteristic": 4
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 6,
+        "fields": {
+            "name": "Історія",
+            "characteristic": 4
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 7,
+        "fields": {
+            "name": "Розслідування",
+            "characteristic": 4
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 8,
+        "fields": {
+            "name": "Природознавство",
+            "characteristic": 4
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 9,
+        "fields": {
+            "name": "Релігієзнавство",
+            "characteristic": 4
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 10,
+        "fields": {
+            "name": "Догляд за тваринами",
+            "characteristic": 5
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 11,
+        "fields": {
+            "name": "Проникливість",
+            "characteristic": 5
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 12,
+        "fields": {
+            "name": "Медицина",
+            "characteristic": 5
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 13,
+        "fields": {
+            "name": "Уважність",
+            "characteristic": 5
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 14,
+        "fields": {
+            "name": "Виживання",
+            "characteristic": 5
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 15,
+        "fields": {
+            "name": "Обман",
+            "characteristic": 6
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 16,
+        "fields": {
+            "name": "Залякування",
+            "characteristic": 6
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 17,
+        "fields": {
+            "name": "Артистизм",
+            "characteristic": 6
+        }
+    },
+    {
+        "model": "character.skill",
+        "pk": 18,
+        "fields": {
+            "name": "Переконання",
+            "characteristic": 6
+        }
+    }
+]

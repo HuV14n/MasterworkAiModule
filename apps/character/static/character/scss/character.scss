@@ -1,0 +1,1420 @@
+@import "mainapp/scss/utils/global.scss";
+
+// =====================================================
+// ЗАГАЛЬНІ СТИЛІ
+// =====================================================
+
+p {
+  margin: 0;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  color: $font-color;
+  outline: none;
+  box-sizing: border-box;
+}
+
+// =====================================================
+// ВЕРХНЯ ПАНЕЛЬ ПЕРСОНАЖА
+// =====================================================
+
+.info {
+  width: 94%;
+  max-width: 1800px;
+  margin: 20px auto 0;
+  padding: 25px 28px;
+  background: $section-color;
+  border-radius: 5px;
+  box-sizing: border-box;
+
+  .section {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .avatar-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 34%;
+    min-width: 280px;
+    box-sizing: border-box;
+
+    .character-image {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .character-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+
+      .info-field {
+        display: grid;
+        grid-template-columns: 75px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+
+        label {
+          color: rgba(232, 234, 240, 0.65);
+          font-size: 15px;
+        }
+
+        input,
+        select {
+          width: 100%;
+          min-width: 0;
+          padding: 6px 9px;
+          color: $font-color;
+          background: $field-color;
+          border: 1px solid transparent;
+          border-radius: 3px;
+          font-family: $font;
+          font-size: 17px;
+
+          &:focus {
+            border-color: $accent-color;
+          }
+        }
+      }
+    }
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(65px, 1fr)) minmax(145px, 1.4fr);
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 0;
+
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+
+      p {
+        width: 100%;
+        color: rgba(232, 234, 240, 0.7);
+        font-size: 14px;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .stat-block-value,
+      .round-field {
+        @include round-field;
+        width: 100%;
+        max-width: 105px;
+        height: 70px;
+        padding: 5px;
+        box-sizing: border-box;
+        color: $font-color;
+        background: $field-color;
+        border: 1px solid rgba(198, 167, 107, 0.35);
+        border-radius: 4px;
+        font-family: $font;
+        font-size: 27px;
+        text-align: center;
+      }
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 58px;
+      padding: 10px 15px;
+      color: $background-color;
+      background: $accent-color;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background: #d5b982;
+      }
+    }
+  }
+}
+
+// =====================================================
+// ОСНОВНА ЧАСТИНА СТОРІНКИ
+// =====================================================
+
+.main-content {
+  display: grid;
+  grid-template-columns: minmax(230px, 24%) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 18px;
+  width: 94%;
+  max-width: 1800px;
+  margin: 20px auto 40px;
+  box-sizing: border-box;
+
+  // Характеристики
+
+  .left-part {
+    min-width: 0;
+    padding: 22px 18px;
+    background: $section-color;
+    border-radius: 5px;
+    box-sizing: border-box;
+
+    .characteristics {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      width: 100%;
+
+      .characteristic-title {
+        @include section-title;
+        margin-top: 12px;
+        color: $accent-color;
+        font-size: 17px;
+        text-align: left;
+      }
+
+      .characteristic {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 0;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(232, 234, 240, 0.1);
+
+        .characteristic-value {
+          @include round-field;
+          width: 64px;
+          height: 64px;
+          flex-shrink: 0;
+          padding: 5px;
+          color: $font-color;
+          background: $field-color;
+          border: 1px solid rgba(198, 167, 107, 0.4);
+          border-radius: 4px;
+          font-family: $font;
+          font-size: 29px;
+          font-weight: 300;
+          text-align: center;
+        }
+
+        .skills {
+          min-width: 0;
+          margin: 0;
+          padding-left: 18px;
+
+          .skill {
+            margin: 4px 0;
+            color: rgba(232, 234, 240, 0.75);
+            font-size: 13px;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+  }
+
+  // Права частина
+
+  .right-part {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    // Навігація вкладок
+
+    .right-part-navigation {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: $section-color;
+      border-radius: 5px;
+      box-sizing: border-box;
+
+      .tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 48px;
+        margin: 0;
+        padding: 8px 5px;
+        color: rgba(232, 234, 240, 0.7);
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 3px;
+        font-family: $font;
+        font-size: 17px;
+        text-align: center;
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          background-color 0.2s,
+          border-color 0.2s;
+
+        &:hover {
+          color: $font-color;
+          background: rgba(198, 167, 107, 0.07);
+        }
+
+        &.active,
+        &:focus {
+          color: $accent-color;
+          border-bottom-color: $accent-color;
+          outline: none;
+        }
+      }
+    }
+
+    // Контент вкладок
+
+    .changable {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+
+      .changable-content {
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .section-title {
+        height: 60px;
+        margin: 0;
+        padding: 16px 20px;
+        color: $accent-color;
+        font-family: $font;
+        font-size: 23px;
+        font-weight: 500;
+      }
+
+      .titles {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        height: 42px;
+        margin: 5px 18px 10px;
+        color: rgba(232, 234, 240, 0.65);
+        font-size: 14px;
+      }
+
+      .scrollable-items {
+        max-height: 570px;
+        padding: 0 18px;
+        overflow-y: auto;
+
+        &::-webkit-scrollbar {
+          width: 5px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: $field-color;
+          border-radius: 5px;
+        }
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .delete-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+        margin: 0;
+        padding: 5px;
+        color: #d58b82;
+        background: transparent;
+        border: 1px solid rgba(213, 139, 130, 0.35);
+        border-radius: 4px;
+        font-size: 14px;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background: rgba(213, 139, 130, 0.12);
+        }
+      }
+
+      input.round-field,
+      select.round-field,
+      .item input,
+      .weapon input,
+      .ability input {
+        min-width: 0;
+        padding: 9px 11px;
+        color: $font-color;
+        background: $field-color;
+        border: 1px solid rgba(232, 234, 240, 0.08);
+        border-radius: 3px;
+        font-size: 15px;
+
+        &:focus {
+          border-color: $accent-color;
+        }
+      }
+
+      // Кнопки додавання
+
+      #add-weapon,
+      #add-item,
+      #add-ability {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 210px;
+        max-width: calc(100% - 30px);
+        min-height: 42px;
+        margin: 15px auto;
+        padding: 8px 15px;
+        color: $accent-color;
+        background: transparent;
+        border: 1px solid rgba(198, 167, 107, 0.5);
+        border-radius: 4px;
+        font-size: 14px;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background: rgba(198, 167, 107, 0.1);
+        }
+      }
+
+      // Зброя та здібності
+
+      #abilities {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+
+        p {
+          box-sizing: border-box;
+        }
+
+        .weapon-section,
+        .abilities-section {
+          width: 100%;
+          padding: 0 10px 10px;
+          background: $section-color;
+          border-radius: 5px;
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+
+        .weapon-section {
+          min-height: 290px;
+        }
+
+        .abilities-section {
+          min-height: 300px;
+
+          .round-field {
+            height: auto;
+            text-align: left;
+            overflow-wrap: anywhere;
+          }
+        }
+
+        .weapon,
+        .ability {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          width: calc(100% - 30px);
+          margin: 8px 15px;
+          box-sizing: border-box;
+
+          input,
+          select {
+            height: 42px;
+            font-size: 14px;
+          }
+        }
+      }
+
+      // Інвентар
+
+      #inventory {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+
+        .inventory-section,
+        .purse-section {
+          width: 100%;
+          padding: 0 10px 15px;
+          background: $section-color;
+          border-radius: 5px;
+          box-sizing: border-box;
+        }
+
+        .inventory-section {
+          min-height: 420px;
+          overflow: hidden;
+
+          .scrollable-items {
+            max-height: 300px;
+          }
+
+          .items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+
+            .item {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              width: calc(50% - 5px);
+              min-width: 0;
+              padding: 5px;
+              box-sizing: border-box;
+
+              input {
+                width: 100%;
+              }
+            }
+          }
+        }
+
+        .purse-section {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          min-height: 190px;
+
+          .coins {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            width: 95%;
+            max-width: 700px;
+            padding: 10px 0;
+            box-sizing: border-box;
+
+            .coin {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 8px;
+              width: 20%;
+              min-width: 0;
+
+              .coin-type {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                color: #222;
+                font-size: 19px;
+              }
+
+              input {
+                width: 100%;
+                max-width: 75px;
+                padding: 5px;
+                color: $font-color;
+                background: $field-color;
+                border: 1px solid rgba(232, 234, 240, 0.08);
+                border-radius: 3px;
+                font-family: $font;
+                font-size: 17px;
+                text-align: center;
+              }
+            }
+          }
+        }
+      }
+
+      // Особистість
+
+      #personality {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+
+        .section {
+          width: 100%;
+          padding: 0;
+          background: $section-color;
+          border-radius: 5px;
+          box-sizing: border-box;
+        }
+
+        .scrollable-items {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          max-height: 700px;
+          padding: 0 20px 20px;
+        }
+
+        .fields {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 18px;
+          width: 100%;
+          margin: 10px 0 25px;
+          box-sizing: border-box;
+
+          .personality-field {
+            min-width: 0;
+
+            .uppertext {
+              width: 100%;
+              height: 38px;
+              padding: 5px 8px;
+              color: $font-color;
+              background: $field-color;
+              border: 1px solid rgba(232, 234, 240, 0.08);
+              border-radius: 3px;
+              font-family: $font;
+              font-size: 16px;
+
+              &:focus {
+                border-color: $accent-color;
+              }
+            }
+
+            .lowertext {
+              margin-top: 6px;
+              color: rgba(232, 234, 240, 0.6);
+              font-size: 13px;
+            }
+          }
+        }
+
+        .text-fields {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          width: 100%;
+          box-sizing: border-box;
+
+          .text-field {
+            width: 100%;
+
+            .field-title {
+              margin-bottom: 8px;
+              color: $accent-color;
+              font-size: 16px;
+            }
+
+            textarea {
+              display: block;
+              width: 100%;
+              min-height: 100px;
+              padding: 10px 12px;
+              resize: vertical;
+              color: $font-color;
+              background: $field-color;
+              border: 1px solid rgba(232, 234, 240, 0.1);
+              border-radius: 3px;
+              font-family: inherit;
+              font-size: 15px;
+              line-height: 1.5;
+              box-sizing: border-box;
+
+              &:focus {
+                border-color: $accent-color;
+              }
+            }
+          }
+        }
+      }
+
+      // Нотатки
+
+      #notes {
+        width: 100%;
+
+        .section {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+          min-height: 500px;
+          padding: 0 10px 15px;
+          background: $section-color;
+          border-radius: 5px;
+          box-sizing: border-box;
+        }
+
+        .scrollable-items {
+          width: 100%;
+          max-height: 650px;
+          padding: 0 20px;
+          box-sizing: border-box;
+
+          .text-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+
+            .text-field {
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              width: 100%;
+              margin-bottom: 15px;
+
+              input {
+                width: 100%;
+                padding: 9px 12px;
+                color: $font-color;
+                background: $field-color;
+                border: 1px solid rgba(232, 234, 240, 0.08);
+                border-radius: 3px;
+                font-size: 17px;
+                text-align: left;
+
+                &:focus {
+                  border-color: $accent-color;
+                }
+              }
+
+              textarea {
+                width: 100%;
+                min-height: 130px;
+                padding: 12px;
+                resize: vertical;
+                color: $font-color;
+                background: $field-color;
+                border: 1px solid rgba(232, 234, 240, 0.1);
+                border-radius: 3px;
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 1.5;
+
+                &:focus {
+                  border-color: $accent-color;
+                }
+              }
+
+              .delete-button {
+                width: 130px;
+              }
+            }
+          }
+        }
+      }
+
+      // Заклинання
+
+      #spells {
+        width: 100%;
+        padding: 0 10px 15px;
+        background: $section-color;
+        border-radius: 5px;
+        box-sizing: border-box;
+
+        .scrollable-items {
+          max-height: 700px;
+          padding: 0 10px;
+        }
+
+        .spellslots {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          width: 100%;
+          padding: 0;
+          box-sizing: border-box;
+
+          .spellslot {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            .titles {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              width: 100%;
+              min-height: 45px;
+              margin: 0 0 8px;
+              padding: 8px 15px;
+              color: $accent-color;
+              background: rgba(198, 167, 107, 0.07);
+              border-bottom: 1px solid rgba(198, 167, 107, 0.35);
+              text-align: center;
+              text-indent: 0;
+              box-sizing: border-box;
+            }
+
+            .spellslist {
+              display: flex;
+              flex-direction: column;
+              gap: 7px;
+              width: 100%;
+
+              .round-field {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                width: 100%;
+                min-height: 45px;
+                margin: 0;
+                padding: 8px 15px;
+                color: $font-color;
+                background: $field-color;
+                border: 1px solid rgba(232, 234, 240, 0.06);
+                border-radius: 3px;
+                box-sizing: border-box;
+
+                p {
+                  font-size: 14px;
+                  text-align: center;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// =====================================================
+// AI-ПОМІЧНИК
+// =====================================================
+
+.ai-assistant-button {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 55px;
+  padding: 0;
+
+  color: $background-color;
+  background: $accent-color;
+  border: none;
+  border-radius: 50%;
+
+  font-size: 30px;
+  cursor: pointer;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    background: #d5b982;
+    transform: translateY(-2px);
+  }
+}
+
+.ai-assistant-window {
+  display: none;
+  position: fixed;
+  right: 30px;
+  bottom: 100px;
+  z-index: 1000;
+
+  width: 600px;
+  height: 700px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 130px);
+
+  flex-direction: column;
+
+  color: $font-color;
+  background: $section-color;
+
+  border: 1px solid rgba(198, 167, 107, 0.4);
+  border-radius: 6px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  &.active {
+    display: flex;
+  }
+
+  .ai-assistant-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 58px;
+    padding: 0 22px;
+
+    color: $accent-color;
+    background: $field-color;
+
+    border-bottom: 1px solid rgba(198, 167, 107, 0.3);
+
+    font-size: 17px;
+    font-weight: 600;
+
+    box-sizing: border-box;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 32px;
+      height: 32px;
+      padding: 0;
+
+      color: rgba(232, 234, 240, 0.7);
+      background: transparent;
+      border: none;
+
+      font-size: 25px;
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $accent-color;
+      }
+    }
+  }
+
+  // Вибір персонажа
+
+  .ai-assistant-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    flex: 1;
+    min-height: 0;
+    padding: 25px;
+
+    color: $font-color;
+    font-size: 15px;
+    line-height: 1.6;
+
+    > p {
+      color: rgba(232, 234, 240, 0.7);
+    }
+
+    .ai-character-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+
+      width: 100%;
+      max-height: 100%;
+      overflow-y: auto;
+
+      .ai-character-option {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        min-height: 52px;
+        padding: 12px 16px;
+
+        color: $font-color;
+        background: $field-color;
+
+        border: 1px solid rgba(232, 234, 240, 0.07);
+        border-left: 2px solid rgba(198, 167, 107, 0.45);
+        border-radius: 3px;
+
+        font-family: $font;
+        font-size: 15px;
+        text-align: left;
+
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          border-color 0.2s;
+
+        &:hover {
+          background: lighten($field-color, 4%);
+          border-left-color: $accent-color;
+        }
+      }
+    }
+  }
+
+  // Чат
+
+  .ai-chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+
+    padding: 18px 20px 20px;
+    gap: 14px;
+
+    #backToCharacters {
+      align-self: flex-start;
+      padding: 5px 0;
+
+      color: $accent-color;
+      background: transparent;
+      border: none;
+
+      font-family: $font;
+      font-size: 13px;
+
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #d5b982;
+      }
+    }
+
+    .ai-chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+
+      flex: 1;
+      min-height: 0;
+      padding: 15px 5px;
+
+      overflow-y: auto;
+
+      scrollbar-width: thin;
+      scrollbar-color: rgba(198, 167, 107, 0.4) transparent;
+    }
+
+    .ai-message {
+      max-width: 82%;
+      width: fit-content;
+      padding: 12px 16px;
+
+      font-size: 14px;
+      line-height: 1.6;
+
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+
+      border-radius: 5px;
+
+      &.user {
+        align-self: flex-end;
+
+        color: $background-color;
+        background: $accent-color;
+
+        border-bottom-right-radius: 1px;
+      }
+
+      &.assistant {
+        align-self: flex-start;
+
+        color: $font-color;
+        background: $field-color;
+
+        border: 1px solid rgba(232, 234, 240, 0.07);
+        border-left: 2px solid rgba(198, 167, 107, 0.65);
+
+        border-bottom-left-radius: 1px;
+      }
+    }
+
+    .ai-chat-input {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+
+      width: 100%;
+      padding-top: 15px;
+
+      border-top: 1px solid rgba(198, 167, 107, 0.2);
+      box-sizing: border-box;
+
+      textarea {
+        flex: 1;
+        min-width: 0;
+        min-height: 48px;
+        max-height: 120px;
+        padding: 12px 14px;
+
+        color: $font-color;
+        background: $field-color;
+
+        border: 1px solid rgba(232, 234, 240, 0.1);
+        border-radius: 4px;
+
+        font-family: $font;
+        font-size: 14px;
+        line-height: 1.5;
+
+        resize: vertical;
+
+        &:focus {
+          border-color: rgba(198, 167, 107, 0.7);
+          outline: none;
+        }
+
+        &::placeholder {
+          color: rgba(232, 234, 240, 0.4);
+        }
+      }
+
+      button {
+        min-width: 105px;
+        height: 48px;
+        padding: 0 16px;
+
+        color: $background-color;
+        background: $accent-color;
+
+        border: none;
+        border-radius: 4px;
+
+        font-family: $font;
+        font-size: 14px;
+
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover:not(:disabled) {
+          background: #d5b982;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// =====================================================
+// АДАПТАЦІЯ
+// =====================================================
+
+@media (max-width: 1100px) {
+  .info {
+    .section {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .avatar-info {
+      width: 100%;
+    }
+
+    .stats {
+      width: 100%;
+    }
+  }
+
+  .main-content {
+    grid-template-columns: minmax(200px, 28%) minmax(0, 1fr);
+    gap: 12px;
+
+    .right-part-navigation {
+      gap: 3px;
+      padding: 8px;
+
+      .tab {
+        font-size: 14px;
+      }
+    }
+
+    .changable #personality .fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .info {
+    padding: 18px;
+
+    .avatar-info {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      .button {
+        grid-column: span 3;
+      }
+    }
+  }
+
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    width: 94%;
+
+    .left-part,
+    .right-part {
+      width: 100%;
+    }
+
+    .right-part-navigation {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .changable {
+      #personality .fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #inventory .inventory-section .items .item {
+        width: 100%;
+      }
+    }
+  }
+
+  .ai-assistant-window {
+    right: 15px;
+    bottom: 80px;
+
+    width: calc(100vw - 30px);
+    height: 700px;
+    max-width: none;
+    max-height: calc(100vh - 110px);
+
+    .ai-assistant-content {
+      padding: 18px;
+    }
+
+    .ai-chat {
+      padding: 14px;
+
+      .ai-message {
+        max-width: 90%;
+      }
+
+      .ai-chat-input {
+        gap: 7px;
+
+        button {
+          min-width: 85px;
+          padding: 0 10px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .info {
+    .avatar-info .character-info .info-field {
+      grid-template-columns: 65px minmax(0, 1fr);
+
+      label {
+        font-size: 13px;
+      }
+
+      input,
+      select {
+        font-size: 14px;
+      }
+    }
+
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .button {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  .main-content {
+    .right-part-navigation {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .tab {
+        font-size: 14px;
+      }
+    }
+
+    .changable {
+      .section-title {
+        font-size: 20px;
+      }
+
+      .titles {
+        gap: 5px;
+        margin-right: 8px;
+        margin-left: 8px;
+        font-size: 11px;
+      }
+
+      #abilities {
+        .weapon,
+        .ability {
+          gap: 5px;
+          width: calc(100% - 12px);
+          margin-right: 6px;
+          margin-left: 6px;
+
+          input,
+          select {
+            padding: 6px;
+            font-size: 12px;
+          }
+        }
+      }
+
+      #personality {
+        .scrollable-items {
+          padding-right: 12px;
+          padding-left: 12px;
+        }
+
+        .fields {
+          gap: 12px;
+        }
+
+        .text-fields .text-field textarea {
+          font-size: 14px;
+        }
+      }
+
+      #spells .spellslots .spellslot .spellslist .round-field {
+        padding: 7px;
+
+        p {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+
+  .ai-assistant-button {
+    right: 15px;
+    bottom: 15px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .ai-assistant-window {
+    right: 10px;
+    bottom: 75px;
+
+    width: calc(100vw - 20px);
+    height: 700px;
+    max-height: calc(100vh - 95px);
+
+    .ai-assistant-header {
+      padding: 0 15px;
+    }
+
+    .ai-assistant-content {
+      padding: 15px;
+    }
+
+    .ai-chat {
+      padding: 12px;
+
+      .ai-chat-controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 15px;
+
+        #clearAiHistory {
+          @include button;
+
+          width: auto;
+          min-width: 0;
+          margin: 0;
+          padding: 10px 15px;
+          font-size: 16px;
+        }
+      }
+
+      .ai-chat-input {
+        flex-direction: column;
+        align-items: stretch;
+
+        textarea {
+          width: 100%;
+          box-sizing: border-box;
+        }
+      }
+    }
+  }
+}
+
+.ai-assistant-window {
+  .ai-chat {
+    .ai-chat-controls {
+      #clearAiHistory {
+        @include button;
+
+        width: auto;
+        min-width: 160px;
+        margin: 0;
+        padding: 10px 20px;
+        font-size: 16px;
+      }
+    }
+  }
+}
+.ai-assistant-window .ai-chat .ai-chat-controls button#clearAiHistory {
+  @include button;
+  width: auto;
+  margin: 0 0 0 auto;
+  font-size: 16px;
+}

@@ -1,0 +1,62 @@
+
+{% extends 'wrapper.html' %}
+{% load static %}
+
+{% block head_custom_styles %}
+    <link rel="stylesheet" href="{% static 'mainapp/scss/authorization.scss' %}" type="text/x-scss">
+{% endblock %}
+
+{% block header %}
+{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+            <h1>Авторизація</h1>
+            <p>Увійди, щоб продовжити свою пригоду</p>
+        </div>
+
+        <form action="{% url 'login' %}" method="post" class="auth-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username">Логін</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Введіть логін"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Введіть пароль"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-button">
+                Увійти
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <span>Немає акаунта?</span>
+            <a href="/register/">Створити обліковий запис</a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

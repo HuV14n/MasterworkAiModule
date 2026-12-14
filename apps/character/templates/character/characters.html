@@ -1,0 +1,137 @@
+
+{% extends 'wrapper.html' %}
+{% load static %}
+
+{% block head_custom_styles %}
+    <link rel="stylesheet" href="{% static 'character/scss/characters.scss' %}" type="text/x-scss">
+{% endblock %}
+
+{% block head_custom_scripts %}
+    <script src="{% static 'characters/js/popups.js' %}"></script>
+{% endblock %}
+
+{% block body %}
+<div class="characters-page">
+
+    <div class="characters-heading">
+        <h1>Мої персонажі</h1>
+        <p>Створюй, переглядай та керуй своїми персонажами.</p>
+    </div>
+
+    <div class="characters-list">
+        {% for item in characters %}
+            <div class="character-card" id="character-{{ item.id }}">
+
+                <a class="character-info" href="/character/{{ item.id }}">
+                    <h2>{{ item.name }}</h2>
+
+                    <div class="character-details">
+                        <span>{{ item.characterClass }}</span>
+                        <span class="character-level">Рівень {{ item.lvl }}</span>
+                    </div>
+                </a>
+
+                <div class="character-actions">
+                    <a href="/character/{{ item.id }}">Переглянути</a>
+
+                    <form action="{% url 'character delete' item.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-character">
+                            Видалити
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        {% empty %}
+            <div class="empty-characters">
+                <h2>Персонажів поки немає</h2>
+                <p>Створи нового персонажа або імпортуй його з JSON-файлу.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="characters-buttons">
+        <button type="button" class="create-button"
+                onclick="openPopup('createCharacter')">
+            Створити персонажа
+        </button>
+
+        <button type="button" class="import-button"
+                onclick="openPopup('importCharacter')">
+            Імпортувати персонажа
+        </button>
+    </div>
+
+    <!-- Створення персонажа -->
+    <!-- Створення персонажа -->
+<div class="popup" id="createCharacter">
+    <div class="popup-content">
+
+        <div class="popup-header">
+            <div>
+                <h2>Створення персонажа</h2>
+                <p>Заповни основні характеристики свого героя</p>
+            </div>
+
+            <button type="button" class="popup-close"
+                    onclick="closePopup()" aria-label="Закрити">
+                &times;
+            </button>
+        </div>
+
+        <form action="{% url 'character creation' %}" method="post">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ createCharacterForm }}
+            </div>
+
+            <div class="popup-footer">
+                <input class="submit-button" id="submitCharacter"
+                       type="submit" value="Створити персонажа">
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Імпорт персонажа -->
+<div class="popup" id="importCharacter">
+    <div class="popup-content">
+
+        <div class="popup-header">
+            <div>
+                <h2>Імпорт персонажа</h2>
+                <p>Завантаж персонажа зі збереженого JSON-файлу</p>
+            </div>
+
+            <button type="button" class="popup-close"
+                    onclick="closePopup()" aria-label="Закрити">
+                &times;
+            </button>
+        </div>
+
+        <form action="{% url 'import_character' %}" method="post"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-fields">
+                <label for="json_file">
+                    JSON-файл персонажа
+                </label>
+
+                <input type="file" id="json_file" name="json_file"
+                       accept=".json" required>
+            </div>
+
+            <div class="popup-footer">
+                <input class="submit-button" type="submit"
+                       value="Імпортувати">
+            </div>
+        </form>
+    </div>
+</div>
+
+</div>
+{% endblock %}

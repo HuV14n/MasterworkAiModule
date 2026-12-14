@@ -1,0 +1,13 @@
+$kind: http-request
+name: POST — відсутній ID персонажа (перевірка помилки)
+url: "{{base_url}}{{api_prefix}}/clear-conversation/"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  X-CSRFToken: "{{csrf_token}}"
+  Cookie: csrftoken={{csrf_token}}; sessionid={{sessionid}}
+body:
+  type: json
+  content: "{}"
+order: 2000

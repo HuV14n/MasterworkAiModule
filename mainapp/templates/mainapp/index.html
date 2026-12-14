@@ -1,0 +1,99 @@
+
+{% extends 'wrapper.html' %}
+{% load static %}
+
+{% block head_custom_styles %}
+    <link rel="stylesheet" href="{% static 'mainapp/scss/homepage.scss' %}" type="text/x-scss">
+{% endblock %}
+
+{% block title %}
+    D&D Character Manager
+{% endblock %}
+
+{% block body %}
+<div class="homepage">
+
+    <!-- Головний банер -->
+    <section class="hero">
+        <!-- <img
+            class="hero-image"
+            src="{% static 'mainapp/images/landscape.jpg' %}"
+            alt="Фентезійний краєвид"
+        > -->
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <span class="hero-subtitle">Dungeons & Dragons</span>
+                <h1>Твоя пригода починається тут</h1>
+                <p>Створюй персонажів, розвивай їхні історії та вирушай назустріч новим пригодам.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Новини та персонажі -->
+    <section class="main-content">
+
+        <div class="section-news">
+            <div class="section-heading">
+                <span class="heading-decoration">✧</span>
+                <h2 class="section-title">Новини</h2>
+                <span class="heading-decoration">✧</span>
+            </div>
+
+            <div class="scrollable-items">
+                {% for item in recentNews %}
+                    <article class="item news-item">
+                        <h3>{{ item.Title }}</h3>
+                        <p>{{ item.Description }}</p>
+                    </article>
+                {% empty %}
+                    <p class="empty-message">Поки що новин немає.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section-characters">
+            <div class="section-heading">
+                <span class="heading-decoration">✧</span>
+                <h2 class="section-title">Персонажі</h2>
+                <span class="heading-decoration">✧</span>
+            </div>
+
+            <div class="scrollable-items">
+                {% for item in characters %}
+                    <a
+                        class="item character-item"
+                        id="character-{{ item.name }}"
+                        href="character/{{ item.id }}"
+                    >
+                        <div class="character-info">
+                            <h3>{{ item.name }}</h3>
+                            <p>{{ item.characterClass }}</p>
+                        </div>
+                        <span class="character-level">Рівень {{ item.lvl }}</span>
+                    </a>
+                {% empty %}
+                    <p class="empty-message">У тебе ще немає персонажів.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Про проєкт -->
+    <section class="section-about">
+        <div class="section-heading">
+            <span class="heading-decoration">✧</span>
+            <h2 class="section-title">Про проєкт</h2>
+            <span class="heading-decoration">✧</span>
+        </div>
+
+        <p>
+            Цей проєкт розроблено не з комерційною метою, а для розвитку
+            української спільноти гравців у настільну гру «Підземелля та дракони».
+            Сайт не пов'язаний із правовласниками оригінальної настільної гри.
+            Систему створено в межах кваліфікаційної роботи бакалавра.
+        </p>
+    </section>
+
+</div>
+{% endblock %}

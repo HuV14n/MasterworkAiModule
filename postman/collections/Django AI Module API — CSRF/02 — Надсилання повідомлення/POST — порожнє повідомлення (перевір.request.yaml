@@ -1,0 +1,17 @@
+$kind: http-request
+name: POST — порожнє повідомлення (перевірка помилки)
+url: "{{base_url}}{{api_prefix}}/send-message/"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  X-CSRFToken: "{{csrf_token}}"
+  Cookie: csrftoken={{csrf_token}}; sessionid={{sessionid}}
+body:
+  type: json
+  content: |-
+    {
+        "character_id": "{{character_id}}",
+        "message": ""
+    }
+order: 2000

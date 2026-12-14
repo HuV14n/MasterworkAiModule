@@ -1,0 +1,17 @@
+$kind: collection
+description: Готова колекція для тестування AI-модуля Django. Перед запуском заповніть csrf_token та sessionid у змінних колекції. Для POST-запитів автоматично передаються X-CSRFToken і Cookie.
+variables:
+  base_url: http://127.0.0.1:8000
+  api_prefix: /ai
+  character_id: "1"
+  message: Розкажи про себе.
+  csrf_token: ВСТАВ_СВІЙ_CSRF_TOKEN
+  sessionid: ВСТАВ_СВІЙ_SESSIONID
+scripts:
+  - type: http:afterResponse
+    code: "pm.test('Сервер повернув відповідь', function () {\r
+
+      \    pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404]);\r
+
+      });"
+    language: text/javascript

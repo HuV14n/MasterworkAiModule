@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}{{api_prefix}}/conversation/{{character_id}}/"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Сервер повернув відповідь', function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 401, 403, 404]);
+      });
+    language: text/javascript
+order: 1000
